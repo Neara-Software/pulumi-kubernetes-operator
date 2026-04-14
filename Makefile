@@ -81,7 +81,7 @@ build-operator: ## Build the operator manager binary.
 .PHONY: build-image
 build-image: ## Build the operator image.
 	@echo "Building operator image"
-	cd operator && $(MAKE) docker-build
+	cd operator && $(MAKE) docker-buildx
 
 .PHONY: push-image
 push-image: ## Push the operator image.

@@ -44,6 +44,7 @@ to use to perform stack operations.`,
 
 		// initialize the global logger
 		zc := zap.NewDevelopmentConfig()
+               zc.Encoding = "json"
 		zc.DisableCaller = true
 		zc.DisableStacktrace = true
 		if !verbose {
