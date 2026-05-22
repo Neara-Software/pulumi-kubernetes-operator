@@ -2062,18 +2062,33 @@ func TestIsSynced(t *testing.T) {
 			wantMessage: "Stack marked for deletion",
 		},
 		{
-			name: "marked for deletion",
+			name: "marked for deletion after successful destroy",
 			stack: pulumiv1.Stack{
 				ObjectMeta: metav1.ObjectMeta{DeletionTimestamp: ptr.To(metav1.Now())},
 				Status: pulumiv1.StackStatus{
 					LastUpdate: &shared.StackUpdateState{
-						State:                shared.SucceededStackStateMessage,
-						LastSuccessfulCommit: "something-else",
+						State: shared.SucceededStackStateMessage,
+						Type:  autov1alpha1.DestroyType,
 					},
 				},
 			},
 			want:        true,
 			wantMessage: "",
+		},
+		{
+			name: "marked for deletion but destroy not yet run",
+			stack: pulumiv1.Stack{
+				ObjectMeta: metav1.ObjectMeta{DeletionTimestamp: ptr.To(metav1.Now())},
+				Status: pulumiv1.StackStatus{
+					LastUpdate: &shared.StackUpdateState{
+						State:                shared.SucceededStackStateMessage,
+						Type:                 autov1alpha1.UpType,
+						LastSuccessfulCommit: "some-sha",
+					},
+				},
+			},
+			want:        false,
+			wantMessage: "Stack marked for deletion",
 		},
 		{
 			name: "last update succeeeded but a new commit is available",
